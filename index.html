@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eve Jigolo | Şaka Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#3a0c18;--bg2:#4a1221;--ink:#f6e8cf;--muted:#d2b99a;--gold:#d4a24a;--card:#2a0811;--line:#7a2a3d;--btn-ink:#2a0811;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f7ecd9;--bg2:#efdcba;--ink:#3a0c18;--muted:#6d4a3a;--gold:#9a6b14;--card:#fff8ea;--line:#d9bd8a;--btn-ink:#fff8ea}}
+:root[data-theme="light"]{--bg:#f7ecd9;--bg2:#efdcba;--ink:#3a0c18;--muted:#6d4a3a;--gold:#9a6b14;--card:#fff8ea;--line:#d9bd8a;--btn-ink:#fff8ea}
+:root[data-theme="dark"]{--bg:#3a0c18;--bg2:#4a1221;--ink:#f6e8cf;--muted:#d2b99a;--gold:#d4a24a;--card:#2a0811;--line:#7a2a3d;--btn-ink:#2a0811}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:0 20px}
+.hero{padding:72px 0 48px;text-align:left}
+h1{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;font-size:clamp(2.8rem,10vw,6rem);line-height:.95;margin:0 0 20px;letter-spacing:-.02em}
+h1 em{font-style:italic;font-weight:500;color:var(--gold)}
+.hero p{max-width:52ch;color:var(--muted);font-size:1.15rem;margin:0 0 28px}
+.btn{background:var(--gold);color:var(--btn-ink);border:0;border-radius:2px;padding:14px 26px;font:700 1rem "DM Sans",sans-serif;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h2{font-family:"Bodoni Moda",Georgia,serif;font-size:2rem;margin:56px 0 18px}
+.list{display:grid;gap:14px}
+.j{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);padding:18px}
+.av{width:64px;height:64px;border-radius:50%;background:var(--bg2);border:2px solid var(--gold);display:grid;place-items:center;font-size:1.8rem}
+.j h3{margin:0;font-family:"Bodoni Moda",Georgia,serif;font-size:1.3rem}
+.j p{margin:2px 0 0;color:var(--muted)}
+.j .price{color:var(--gold);font-weight:700;margin-top:4px}
+form{background:var(--card);border:1px solid var(--line);padding:22px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:500}
+input,select{font:inherit;padding:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px;width:100%}
+#result{margin-top:18px;background:var(--card);border:1px solid var(--gold);padding:22px;display:none}
+#result.on{display:block}
+.bar{height:8px;background:var(--bg2);margin:14px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .6s}
+#status{font-weight:500;min-height:1.6em}
+#reveal{display:none}
+#reveal.on{display:block}
+#reveal h3{font-family:"Bodoni Moda",Georgia,serif;font-size:1.8rem;margin:10px 0}
+footer{margin:64px 0 40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<h1>Eve <em>Jigolo</em> çağır.</h1>
+<p>Kapınıza kadar gelen, kibar ve güler yüzlü profesyoneller. Hepsi ev işine bayılıyor, çünkü bu bir şaka site.</p>
+<button class="btn" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">Hemen çağır</button>
+</section>
+
+<section>
+<h2>Ekibimiz</h2>
+<div class="list">
+<div class="j"><div class="av">🧔</div><div><h3>Hüseyin, 34</h3><p>Bulaşık makinesini düzgün dizer. Tabakları ters koymaz.</p><div class="price">Çay ikramı karşılığı</div></div></div>
+<div class="j"><div class="av">🕶️</div><div><h3>Kemal, 29</h3><p>Dolabı monte eder, sonunda vida artmaz. Nadir bir yetenek.</p><div class="price">Bir tabak mantı karşılığı</div></div></div>
+<div class="j"><div class="av">🎩</div><div><h3>Murat, 41</h3><p>Dinler, söz kesmez, kedi tuvaletini kimse görmeden temizler.</p><div class="price">Pazar kahvaltısı karşılığı</div></div></div>
+</div>
+</section>
+
+<section id="form">
+<h2>Sipariş ver</h2>
+<form onsubmit="go(event)">
+<label>Adın
+<input id="name" required placeholder="Örn. Ayşe"></label>
+<label>Hangisi gelsin?
+<select id="who"><option>Hüseyin</option><option>Kemal</option><option>Murat</option></select></label>
+<label>Saat
+<select id="when"><option>Şimdi</option><option>Akşam</option><option>Hafta sonu</option></select></label>
+<button class="btn" type="submit">Jigolo çağır</button>
+</form>
+
+<div id="result" role="status" aria-live="polite">
+<div id="wait">
+<div id="status">Sipariş alınıyor...</div>
+<div class="bar"><i id="fill"></i></div>
+</div>
+<div id="reveal">
+<h3 id="title"></h3>
+<p id="msg"></p>
+<button class="btn" onclick="resetAll()">Tekrar çağır</button>
+</div>
+</div>
+</section>
+
+<footer>Bu site tamamen şaka amaçlıdır. Gerçek bir hizmet sunmaz, kimseyi evinize göndermez ve hiçbir iletişim bilgisi toplamaz.</footer>
+</main>
+<script>
+var steps=["Sipariş alınıyor...","Jigolo ceketini giyiyor...","Jigolo yola çıktı...","Apartmanın önüne geldi...","Asansör bozuk, merdivenden çıkıyor..."];
+var jobs={"Hüseyin":"bulaşıkları makineye doğru diziyor","Kemal":"yatak odasındaki dolabı monte ediyor","Murat":"kedinin tuvaletini temizleyip çayı demliyor"};
+function go(e){
+  e.preventDefault();
+  var n=document.getElementById("name").value.trim();
+  var w=document.getElementById("who").value;
+  var r=document.getElementById("result");
+  r.classList.add("on");
+  document.getElementById("wait").style.display="block";
+  document.getElementById("reveal").classList.remove("on");
+  var i=0,fill=document.getElementById("fill"),st=document.getElementById("status");
+  fill.style.width="0";
+  r.scrollIntoView({behavior:"smooth",block:"center"});
+  var t=setInterval(function(){
+    st.textContent=steps[i];
+    fill.style.width=((i+1)/steps.length*100)+"%";
+    i++;
+    if(i>=steps.length){
+      clearInterval(t);
+      setTimeout(function(){
+        document.getElementById("wait").style.display="none";
+        document.getElementById("title").textContent="Şaka kanka, "+n+"! 😄";
+        document.getElementById("msg").textContent="Kapına kimse gelmiyor. Ama hayalinde "+w+" şu an "+jobs[w]+". Gerçek hayatta bu iş için en iyi seçenek hâlâ sen ve bir miktar motivasyon.";
+        document.getElementById("reveal").classList.add("on");
+      },700);
+    }
+  },800);
+}
+function resetAll(){
+  document.getElementById("result").classList.remove("on");
+  document.getElementById("form").scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
